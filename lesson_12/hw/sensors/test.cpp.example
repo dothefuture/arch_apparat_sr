@@ -1,0 +1,26 @@
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+using namespace std;
+const int A0=0,INPUT=0,OUTPUT=1,HIGH=1,LOW=0;
+unsigned long tick=0;
+unsigned long millis(){return tick;}
+void pinMode(int,int){}
+void digitalWrite(int,int){}
+void tone(int,int){}
+void noTone(int){}
+struct Port{
+ void begin(int){}
+ template<typename T>void print(T x){cout<<x;}
+ void print(float x,int k){cout<<fixed<<setprecision(k)<<x;}
+ template<typename T>void println(T x){cout<<x<<'\n';}
+}Serial;
+int digitalRead(int){return (tick>=8000&&tick<16000)||tick>=30000;}
+int analogRead(int){
+ if(tick>=19000&&tick<20000)return 0;
+ if(tick>=27000&&tick<27500)return 1023;
+ int noise=(tick/250*17)%13;
+ return 458+noise+0*sin(tick*0.00055);
+}
+#include "sketch.ino"
+int main(){setup();for(tick=1;tick<=36000;tick++)loop();}
